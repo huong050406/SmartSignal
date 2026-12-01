@@ -1,0 +1,81 @@
+﻿# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Databases and local data
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.parquet
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated outputs
+reports/
+artifacts/
+logs/
+*.log
+
+# Local research data
+phase25_preview/data/
+data/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Databases and market data
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.csv
+
+# Backups and temporary copies
+.gitignore.backup
+*backup*.py
+*.bak
+*.bak_*
+*.backup*
+*.old
+
+# Python cache and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Obsolete and corrupted source copies
+*before_restore*
+*corrupted*
+* (1).py
+*backup*.py
+*backup*
+*.bak*

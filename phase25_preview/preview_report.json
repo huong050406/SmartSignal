@@ -1,0 +1,14 @@
+{
+  "status": "PREPARED",
+  "production_changed": false,
+  "symbols": 1358,
+  "counts": {
+    "daily_bars": 1072960,
+    "daily_indicators": 1072960,
+    "pattern_events": 480163,
+    "academy_evaluations": 480163,
+    "signal_scores_day6": 917,
+    "trade_lab_day7": 1226
+  },
+  "ui_verified": false
+}

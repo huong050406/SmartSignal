@@ -1,0 +1,39 @@
+SMARTSIGNAL – S8 CHART PATTERN RESEARCH EXPANSION
+
+MUC TIEU:
+- Thu vien 68 ma: 19 S8 hien co + 24 mau co dien moi + 15 nang cao + 10 ho Harmonic.
+- 10 bo nhan dien HINH HOC THU NGHIEM cua nhom co dien; chua phai tin hieu giao dich.
+- SSI-only: doc daily_bars / pivot_events trong data/smartsignal.db da co.
+- Khong thay D3, D6, D7, D8, khong gui lenh, khong xoa bang, khong sua database.
+- Trang moi: "Kham pha mau hinh gia". Nhom moi nam rieng, khong lam thay doi 32 mau dang dung.
+
+CAI DAT: 
+1. DUNG Streamlit va neu dang dong bo SSI thi doi dot dong bo ket thuc.
+2. Giai nen FILE ZIP VAO THU MUC GOC DU AN (noi co folder scripts/ va data/).
+3. File ZIP khong chua smart_radar_app.py. Khong copy de file giao dien chinh.
+4. Mo PowerShell tai thu muc goc du an. Chay:
+   python apply_s8_expansion.py
+5. Chay kiem tra:
+   python -m unittest discover -s tests -p test_s8_expansion.py -v
+   python -m scripts.s8_expansion --catalog
+   python -m scripts.s8_expansion --symbol FPT --db data/smartsignal.db --limit 5
+6. Khoi dong:
+   python -m streamlit run scripts/smart_radar_app.py
+   Vao "Kham pha 68 mau hinh gia".
+
+NEU CO LOI:
+- Khong xoa smart_radar_app.py. Bo va se bao loi neu khong tim dung cau truc.
+- Backup file giao dien nam canh app: smart_radar_app.backup_before_s8_YYYYMMDD_HHMMSS.py
+- Khong can chay lai tai du lieu SSI.
+- Neu chua chay D2/Pivot tren cac ma moi thi khong co ung vien de xem, du da co OHLCV.
+
+TRANG THAI:
+- 19 S8 trong D3 cu: van giu nhu cu, CHUA kiem toan lai do chinh xac.
+- 10 bo nhan dien mo rong: chi preview, NHAN CANDIDATE_RESEARCH, chua duoc duyet.
+- 14 bo co dien moi con lai: thu vien; chua co thuat toan hoan chinh.
+- 15 bo nang cao + 10 harmonic: thu vien nghien cuu, chua code detector.
+
+BAT BUOC TRUOC KHI TAO TIN HIEU MOI:
+- Test tren nhieu ma/nhieu ky; gan nhan dung/sai thu cong, tranh dung du lieu tuong lai.
+- Sau khi phan tich mo hinh, kiem tra volume breakout, gia dieu chinh, tinh thanh khoan,
+  va sai lech chon mau, roi moi de xuat tich hop D3 -> D4 -> D6 -> D7.
