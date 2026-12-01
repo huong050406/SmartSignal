@@ -1,4 +1,4 @@
-﻿"""Educational S8 research page for the existing SmartSignal Streamlit app.
+"""Educational S8 research page for the existing SmartSignal Streamlit app.
 Only accesses SSI-derived local SQLite, never writes or requests new data.
 """
 import sqlite3
@@ -17,35 +17,35 @@ def render_s8_expansion(db):
 
     db = Path(db).resolve()
 
-    st.subheader("Th? vi?n 68 m?u h?nh v? nghi?n c?u S8")
+    st.subheader("Thư viện 68 mẫu hình và nghiên cứu S8")
     st.info(
-        "19 m?u S8 ch?nh th?c; 24 m?u S8 m? r?ng ?ang nghi?n c?u; "
-        "15 m?u n?ng cao v? 10 h? Harmonic ?? h?c. "
-        "?ng vi?n nghi?n c?u kh?ng t?o l?nh v? kh?ng tham gia D6."
+        "19 mẫu S8 chính thức; 24 mẫu S8 mở rộng đang nghiên cứu; "
+        "15 mẫu nâng cao và 10 họ Harmonic để học. "
+        "Ứng viên nghiên cứu không tạo lệnh và không tham gia D6."
     )
 
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("S8 ch?nh th?c", 19)
-    c2.metric("S8 nghi?n c?u", 24)
-    c3.metric("N?ng cao", 15)
+    c1.metric("S8 chính thức", 19)
+    c2.metric("S8 nghiên cứu", 24)
+    c3.metric("Nâng cao", 15)
     c4.metric("Harmonic", 10)
 
     q = st.text_input(
-        "T?m m?u h?nh",
-        placeholder="Kim c??ng, Broadening, k?nh gi?...",
+        "Tìm mẫu hình",
+        placeholder="Kim cương, Broadening, kênh giá...",
         key="s8_expand_search"
     )
     group = st.selectbox(
-        "Nh?m th? vi?n",
-        ["T?t c?", "S8 hi?n c?", "M? r?ng c? ?i?n",
-         "N?ng cao", "Harmonic"],
+        "Nhóm thư viện",
+        ["Tất cả", "S8 hiện có", "Mở rộng cổ điển",
+         "Nâng cao", "Harmonic"],
         key="s8_expand_group"
     )
 
     rows = [
         r for r in CATALOG
         if (
-            group == "T?t c?" or r["stage"] == group
+            group == "Tất cả" or r["stage"] == group
         ) and (
             not q or q.casefold() in (
                 r["name"] + " " + r["code"] + " " + r["group"]
@@ -57,21 +57,21 @@ def render_s8_expansion(db):
         table = pd.DataFrame(rows)[
             ["name", "group", "stage", "engine"]
         ].rename(columns={
-            "name": "T?n m?u h?nh",
-            "group": "Nh?m",
-            "stage": "Giai ?o?n",
-            "engine": "T?nh tr?ng nh?n di?n"
+            "name": "Tên mẫu hình",
+            "group": "Nhóm",
+            "stage": "Giai đoạn",
+            "engine": "Tình trạng nhận diện"
         })
         st.dataframe(
             table, hide_index=True, use_container_width=True
         )
     else:
-        st.info("Kh?ng t?m th?y m?u h?nh ph? h?p.")
+        st.info("Không tìm thấy mẫu hình phù hợp.")
 
-    st.markdown("### Theo d?i 24 m?u S8 nghi?n c?u")
+    st.markdown("### Theo d?i 24 m?u S8 nghiên cứu")
     st.caption(
-        "D? li?u ???c ??c t? SQLite. Crossing ch? l? quan s?t "
-        "gi? v??t ???ng bi?n, ch?a ph?i breakout ???c x?c nh?n."
+        "Dữ liệu được đọc từ SQLite. Crossing chỉ là quan sát "
+        "giá vượt đường biên, chưa phải breakout được xác nhận."
     )
 
     try:
@@ -86,15 +86,15 @@ def render_s8_expansion(db):
                 )
             ]
     except Exception as exc:
-        st.error(f"Kh?ng ??c ???c danh s?ch m?: {exc}")
+        st.error(f"Không đọc được danh sách mã: {exc}")
         return
 
     if not syms:
-        st.info("Kh?ng c? m? ?? 40 phi?n ?? nghi?n c?u.")
+        st.info("Không có mã đủ 40 phiên để nghiên cứu.")
         return
 
     picked = st.selectbox(
-        "M? c? phi?u",
+        "Mã cổ phiếu",
         syms,
         index=syms.index("FPT") if "FPT" in syms else 0,
         key="s8_expand_symbol"
@@ -173,14 +173,14 @@ def render_s8_expansion(db):
 
     selected_direction = f3.selectbox(
         "H??ng v??t bi?n",
-        ["T?t c?", "UP", "DOWN", "Ch?a c?"],
+        ["Tất cả", "UP", "DOWN", "Ch?a c?"],
         key="s8_research_filter_direction"
     )
 
     # S8 GEOMETRY QUALITY UI V1
     quality_filter = st.selectbox(
         "Ch?t l??ng h?nh h?c S8",
-        ["T?t c?", "BASIC_CHECK_PASS",
+        ["Tất cả", "BASIC_CHECK_PASS",
          "REVIEW_REQUIRED",
          "SPECIALIZED_REVIEW_PENDING"],
         key="s8_geometry_quality_filter"
@@ -189,7 +189,7 @@ def render_s8_expansion(db):
     island_filter = st.selectbox(
         "Ch?t l??ng Island",
         [
-            "T?t c?",
+            "Tất cả",
             "GAP_VOLUME_SUPPORT",
             "GAP_ONLY",
             "DATA_REVIEW"
@@ -198,20 +198,20 @@ def render_s8_expansion(db):
     )
     st.caption(
         "B? l?c ch? ?p d?ng cho Island khi ch?n "
-        "m?t nh?n kh?c T?t c?."
+        "m?t nh?n kh?c Tất cả."
     )
 
     filtered = []
 
     for e in evs:
-        if island_filter != "T?t c?":
+        if island_filter != "Tất cả":
             if e.get("code") not in (
                 "ISLAND_TOP", "ISLAND_BOTTOM"
             ):
                 continue
             if e.get("island_quality_label") != island_filter:
                 continue
-        if quality_filter != "T?t c?" and (
+        if quality_filter != "Tất cả" and (
             e.get("geometry_quality_status")
             != quality_filter
         ):
@@ -231,7 +231,7 @@ def render_s8_expansion(db):
         if selected_direction == "Ch?a c?":
             if direction is not None:
                 continue
-        elif selected_direction != "T?t c?":
+        elif selected_direction != "Tất cả":
             if direction != selected_direction:
                 continue
 
@@ -355,7 +355,7 @@ def render_s8_expansion(db):
     st.write(event.get("note", ""))
 
     st.write(
-        "**Nh?m b?ng ch?ng:**",
+        "**Nhóm b?ng ch?ng:**",
         ", ".join(event.get(
             "evidence_group_patterns", [event["code"]]
         ))

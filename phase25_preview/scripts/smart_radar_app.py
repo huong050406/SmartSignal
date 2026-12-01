@@ -1,3 +1,4 @@
+import textwrap
 
 
 # SmartSignal package path bootstrap
@@ -6580,15 +6581,15 @@ elif page == "Pattern Academy":
 
 
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stTextInput"],
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stSelectbox"],
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stNumberInput"] {
 
@@ -6610,7 +6611,7 @@ elif page == "Pattern Academy":
 
     /* Blue second column */
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     [data-testid="stHorizontalBlock"]
 
@@ -6628,7 +6629,7 @@ elif page == "Pattern Academy":
 
     /* Green third column */
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     [data-testid="stHorizontalBlock"]
 
@@ -6646,7 +6647,7 @@ elif page == "Pattern Academy":
 
     /* Pink fourth column */
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     [data-testid="stHorizontalBlock"]
 
@@ -6662,7 +6663,7 @@ elif page == "Pattern Academy":
 
 
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stTextInput"] {
 
@@ -6674,13 +6675,13 @@ elif page == "Pattern Academy":
 
 
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stTextInput"]
 
     [data-baseweb="input"],
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stNumberInput"]
 
@@ -6696,7 +6697,7 @@ elif page == "Pattern Academy":
 
 
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stSelectbox"]
 
@@ -6714,11 +6715,11 @@ elif page == "Pattern Academy":
 
 
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stTextInput"] input,
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stNumberInput"] input {
 
@@ -6732,7 +6733,7 @@ elif page == "Pattern Academy":
 
 
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stTextInput"] input::placeholder {
 
@@ -6744,15 +6745,15 @@ elif page == "Pattern Academy":
 
 
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stSelectbox"]:focus-within,
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stTextInput"]:focus-within,
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stNumberInput"]:focus-within {
 
@@ -6766,15 +6767,15 @@ elif page == "Pattern Academy":
 
 
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stTextInput"] label p,
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stSelectbox"] label p,
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stNumberInput"] label p {
 
@@ -6788,7 +6789,7 @@ elif page == "Pattern Academy":
 
 
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stCheckbox"] {
 
@@ -6812,7 +6813,7 @@ elif page == "Pattern Academy":
 
 
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stCheckbox"] label p {
 
@@ -6826,7 +6827,7 @@ elif page == "Pattern Academy":
 
     /* Pagination */
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stNumberInput"] {
 
@@ -6838,7 +6839,7 @@ elif page == "Pattern Academy":
 
 
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stNumberInput"] button {
 
@@ -6852,7 +6853,7 @@ elif page == "Pattern Academy":
 
 
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     div[data-testid="stNumberInput"] button:hover {
 
@@ -6862,7 +6863,7 @@ elif page == "Pattern Academy":
 
 
 
-    body:has(#ss-ac19-root)
+    body:has(#ss-ac19-root) [data-testid="stMain"]
 
     .stButton > button {
 
@@ -6882,15 +6883,15 @@ elif page == "Pattern Academy":
 
     @media(max-width:750px) {
 
-        body:has(#ss-ac19-root)
+        body:has(#ss-ac19-root) [data-testid="stMain"]
 
         div[data-testid="stTextInput"],
 
-        body:has(#ss-ac19-root)
+        body:has(#ss-ac19-root) [data-testid="stMain"]
 
         div[data-testid="stSelectbox"],
 
-        body:has(#ss-ac19-root)
+        body:has(#ss-ac19-root) [data-testid="stMain"]
 
         div[data-testid="stNumberInput"] {
 
@@ -6914,7 +6915,7 @@ elif page == "Pattern Academy":
 
     /* Academy-only styling. Other pages are untouched. */
 
-    body:has(#ss-ac19-root) .ss-customer-header {
+    body:has(#ss-ac19-root) [data-testid="stMain"] .ss-customer-header {
 
         background:linear-gradient(
 
@@ -6924,9 +6925,9 @@ elif page == "Pattern Academy":
 
     }
 
-    body:has(#ss-ac19-root) .ss-customer-header p,
+    body:has(#ss-ac19-root) [data-testid="stMain"] .ss-customer-header p,
 
-    body:has(#ss-ac19-root) .ss-customer-header h2 {
+    body:has(#ss-ac19-root) [data-testid="stMain"] .ss-customer-header h2 {
 
         color:#fff!important;
 
@@ -6936,13 +6937,13 @@ elif page == "Pattern Academy":
 
     }
 
-    body:has(#ss-ac19-root) .ss-customer-header .ss-eyebrow {
+    body:has(#ss-ac19-root) [data-testid="stMain"] .ss-customer-header .ss-eyebrow {
 
         color:#e8ddff!important;
 
     }
 
-    body:has(#ss-ac19-root) [data-testid="stWidgetLabel"] p {
+    body:has(#ss-ac19-root) [data-testid="stMain"] [data-testid="stWidgetLabel"] p {
 
         color:#312367!important;
 
@@ -6952,7 +6953,7 @@ elif page == "Pattern Academy":
 
     }
 
-    body:has(#ss-ac19-root) div[data-testid="stTextInput"]
+    body:has(#ss-ac19-root) [data-testid="stMain"] div[data-testid="stTextInput"]
 
     input {
 
@@ -6966,7 +6967,7 @@ elif page == "Pattern Academy":
 
     }
 
-    body:has(#ss-ac19-root) [data-baseweb="input"] {
+    body:has(#ss-ac19-root) [data-testid="stMain"] [data-baseweb="input"] {
 
         border:1px solid #bfa7ee!important;
 
@@ -6976,7 +6977,7 @@ elif page == "Pattern Academy":
 
     }
 
-    body:has(#ss-ac19-root) [data-baseweb="select"]>div {
+    body:has(#ss-ac19-root) [data-testid="stMain"] [data-baseweb="select"]>div {
 
         border:1px solid #c7b7ed!important;
 
@@ -6988,13 +6989,13 @@ elif page == "Pattern Academy":
 
     }
 
-    body:has(#ss-ac19-root) [data-baseweb="select"]:focus-within>div {
+    body:has(#ss-ac19-root) [data-testid="stMain"] [data-baseweb="select"]:focus-within>div {
 
         box-shadow:0 0 0 2px #966cef42!important;
 
     }
 
-    body:has(#ss-ac19-root) [data-testid="stCheckbox"] {
+    body:has(#ss-ac19-root) [data-testid="stMain"] [data-testid="stCheckbox"] {
 
         background:#f4edff;
 
@@ -7006,7 +7007,7 @@ elif page == "Pattern Academy":
 
     }
 
-    body:has(#ss-ac19-root) [data-testid="stMetric"] {
+    body:has(#ss-ac19-root) [data-testid="stMain"] [data-testid="stMetric"] {
 
         border:1px solid #ded7f4;
 
@@ -7024,7 +7025,7 @@ elif page == "Pattern Academy":
 
     }
 
-    body:has(#ss-ac19-root) [data-testid="stMetricValue"] {
+    body:has(#ss-ac19-root) [data-testid="stMain"] [data-testid="stMetricValue"] {
 
         font-size:1.25rem!important;
 
@@ -7036,13 +7037,13 @@ elif page == "Pattern Academy":
 
     }
 
-    body:has(#ss-ac19-root) [data-testid="stMetricLabel"] p {
+    body:has(#ss-ac19-root) [data-testid="stMain"] [data-testid="stMetricLabel"] p {
 
         font-size:.78rem!important;
 
     }
 
-    body:has(#ss-ac19-root) [data-testid="stHorizontalBlock"]:has(
+    body:has(#ss-ac19-root) [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(
 
         [data-testid="stMetric"]
 
@@ -7056,7 +7057,7 @@ elif page == "Pattern Academy":
 
     }
 
-    body:has(#ss-ac19-root) [data-testid="stHorizontalBlock"]:has(
+    body:has(#ss-ac19-root) [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(
 
         [data-testid="stMetric"]
 
@@ -7070,7 +7071,7 @@ elif page == "Pattern Academy":
 
     }
 
-    body:has(#ss-ac19-root) [data-testid="stHorizontalBlock"]:has(
+    body:has(#ss-ac19-root) [data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(
 
         [data-testid="stMetric"]
 
@@ -7084,19 +7085,19 @@ elif page == "Pattern Academy":
 
     }
 
-    body:has(#ss-ac19-root) [data-testid="stAlert"] {
+    body:has(#ss-ac19-root) [data-testid="stMain"] [data-testid="stAlert"] {
 
         border-radius:13px;
 
     }
 
-    body:has(#ss-ac19-root) [data-testid="stVerticalBlockBorderWrapper"] {
+    body:has(#ss-ac19-root) [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] {
 
         border-radius:15px;
 
     }
 
-    body:has(#ss-ac19-root) [data-testid="stToggle"] {
+    body:has(#ss-ac19-root) [data-testid="stMain"] [data-testid="stToggle"] {
 
         padding:7px 0;
 
@@ -7300,7 +7301,7 @@ elif page == "Pattern Academy":
 
     }
 
-    body:has(#ss-ac19-root) .ss-section {
+    body:has(#ss-ac19-root) [data-testid="stMain"] .ss-section {
 
         background:linear-gradient(105deg,#f2ecff,#edf5ff);
 
@@ -8260,361 +8261,27 @@ elif page == "Pattern Academy":
 
 elif page == "Trade Lab":
 
-    st.markdown(
+    
 
-        """<style>
 
-    /* SS_TRADE_LAB_UI_V3 */
 
-    [data-testid="stAppViewContainer"]:has(.tl-v3-anchor)
+    
 
-    [data-testid="stMetric"] {
 
-        background: linear-gradient(145deg,#ffffff,#f3efff);
 
-        border: 1px solid #ddd3f6;
+    
 
-        border-top: 3px solid #8050df;
 
-        border-radius: 17px;
 
-        padding: 17px 19px;
-
-        box-shadow: 0 7px 22px rgba(53,28,105,.075);
-
-        min-height: 112px;
-
-    }
-
-    [data-testid="stAppViewContainer"]:has(.tl-v3-anchor)
-
-    [data-testid="stMetricLabel"] p {
-
-        color: #51446e !important;
-
-        font-weight: 750 !important;
-
-    }
-
-    [data-testid="stAppViewContainer"]:has(.tl-v3-anchor)
-
-    [data-testid="stMetricValue"] {
-
-        color: #30166f !important;
-
-        font-weight: 900 !important;
-
-    }
-
-    [data-testid="stAppViewContainer"]:has(.tl-v3-anchor)
-
-    [data-testid="stDataFrame"] {
-
-        border: 1px solid #d9d1ef;
-
-        border-radius: 15px;
-
-        overflow: hidden;
-
-        box-shadow: 0 5px 18px rgba(44,27,90,.06);
-
-        background: white;
-
-    }
-
-    [data-testid="stAppViewContainer"]:has(.tl-v3-anchor)
-
-    [data-testid="stVerticalBlockBorderWrapper"] {
-
-        border-radius: 16px !important;
-
-        border-color: #ded6f1 !important;
-
-    }
-
-    [data-testid="stAppViewContainer"]:has(.tl-v3-anchor)
-
-    [data-testid="stWidgetLabel"] p {
-
-        color: #302052 !important;
-
-        font-weight: 800 !important;
-
-    }
-
-    [data-testid="stAppViewContainer"]:has(.tl-v3-anchor)
-
-    [data-testid="stSelectbox"] > div {
-
-        border-radius: 11px;
-
-    }
-
-    [data-testid="stAppViewContainer"]:has(.tl-v3-anchor)
-
-    [data-testid="stExpander"] {
-
-        border-radius: 14px !important;
-
-        border-color: #d9d0ed !important;
-
-    }
-
-    .tl-v3-kpi-guide {
-
-        border: 1px solid #ded4f5;
-
-        border-radius: 17px;
-
-        padding: 17px 19px;
-
-        margin: 8px 0 17px;
-
-        background: linear-gradient(115deg,#ffffff,#f5f0ff);
-
-        box-shadow: 0 6px 18px rgba(53,28,105,.055);
-
-    }
-
-    .tl-v3-kpi-title {
-
-        font-size: 1.05rem;
-
-        font-weight: 900;
-
-        color: #30166f;
-
-        margin-bottom: 12px;
-
-    }
-
-    .tl-v3-kpi-grid {
-
-        display: grid;
-
-        grid-template-columns: repeat(5,minmax(0,1fr));
-
-        gap: 10px;
-
-    }
-
-    .tl-v3-kpi-item {
-
-        background: #fff;
-
-        border: 1px solid #e5def4;
-
-        border-radius: 12px;
-
-        padding: 12px;
-
-    }
-
-    .tl-v3-kpi-item strong {
-
-        display: block;
-
-        color: #4d269b;
-
-        font-size: .91rem;
-
-        margin-bottom: 5px;
-
-    }
-
-    .tl-v3-kpi-item span {
-
-        display: block;
-
-        color: #536079;
-
-        font-size: .79rem;
-
-        line-height: 1.55;
-
-    }
-
-    .tl-v3-kpi-foot {
-
-        color: #5c526f;
-
-        font-size: .82rem;
-
-        line-height: 1.6;
-
-        margin-top: 12px;
-
-        padding-top: 10px;
-
-        border-top: 1px solid #e6def3;
-
-    }
-
-    @media(max-width:1000px) {
-
-        .tl-v3-kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
-
-    }
-
-    @media(max-width:520px) {
-
-        .tl-v3-kpi-grid {grid-template-columns:1fr;}
-
-    }
-
-    </style>""",
-
-        unsafe_allow_html=True
-
-    )
-
-
-
-    st.markdown("""
-
-    <style>
-
-    .tl-hero {
-
-        background: linear-gradient(115deg,#32145f,#7135c7,#8052df);
-
-        padding: 25px 28px;
-
-        border-radius: 18px;
-
-        color: white;
-
-        margin-bottom: 15px;
-
-        box-shadow: 0 8px 24px rgba(82,43,160,.18);
-
-    }
-
-    .tl-kicker {
-
-        font-size: 11px;
-
-        font-weight: 800;
-
-        letter-spacing: 1.5px;
-
-        opacity: .85;
-
-    }
-
-    .tl-title {
-
-        font-size: 27px;
-
-        font-weight: 850;
-
-        margin: 7px 0;
-
-    }
-
-    .tl-subtitle {
-
-        font-size: 14px;
-
-        opacity: .92;
-
-    }
-
-    .tl-step {
-
-        background: linear-gradient(110deg,#f4edff,#e8dcff);
-
-        border: 1px solid #d8c5ff;
-
-        border-radius: 13px;
-
-        padding: 13px 15px;
-
-        min-height: 66px;
-
-        color: #32145f;
-
-    }
-
-    .tl-step strong {font-size:14px;}
-
-    .tl-step small {font-size:11px;}
-
-    .tl-note {
-
-        background: #f3edff;
-
-        border-left: 4px solid #7540d4;
-
-        border-radius: 8px;
-
-        padding: 12px 15px;
-
-        margin: 8px 0 15px;
-
-        color: #392267;
-
-        font-size: 13px;
-
-    }
-
-    [data-testid="stMetric"] {
-
-        background: linear-gradient(145deg,#ffffff,#f5f0ff);
-
-        border: 1px solid #e0d4fa;
-
-        border-radius: 13px;
-
-        padding: 13px 15px;
-
-        box-shadow: 0 3px 12px rgba(70,40,130,.05);
-
-    }
-
-    </style>
-
-    """, unsafe_allow_html=True)
-
-
-
-    st.markdown("""
-
-    <div class="tl-hero">
-
-        <div class="tl-kicker">SMARTSIGNAL · HỖ TRỢ PHÂN TÍCH CỔ PHIẾU</div>
-
-        <div class="tl-title">🧪 Trade Lab – Kiểm thử chiến lược</div>
-
-        <div class="tl-subtitle">
-
-            Đánh giá hiệu quả tín hiệu trên dữ liệu lịch sử,
-
-            phân tích từng mẫu hình và từng giai đoạn thị trường.
-
-        </div>
-
-    </div>
-
-    """, unsafe_allow_html=True)
-
-
-
-    st.markdown("""
+    st.markdown(textwrap.dedent("""
 
     <div class="tl-note">
 
-        <b>Quy trình sử dụng:</b>
-
-        ① Chọn cách lọc tín hiệu
-
-        &nbsp; → &nbsp; ② Xem hiệu quả tổng quan
-
-        &nbsp; → &nbsp; ③ Phân tích từng giao dịch.
+        
 
     </div>
 
-    """, unsafe_allow_html=True)
+    """), unsafe_allow_html=True)
 
 
 
@@ -8986,75 +8653,7 @@ elif page == "Trade Lab":
 
 
 
-    st.markdown(
-
-        """<div class="tl-v3-anchor"></div>
-
-        <section class="tl-v3-kpi-guide">
-
-          <div class="tl-v3-kpi-title">
-
-            CÁCH ĐỌC KẾT QUẢ KIỂM THỬ
-
-          </div>
-
-          <div class="tl-v3-kpi-grid">
-
-            <div class="tl-v3-kpi-item">
-
-              <strong>Số giao dịch</strong>
-
-              <span>Quy mô mẫu được đưa vào kiểm thử. Mẫu quá nhỏ có thể thiếu ổn định.</span>
-
-            </div>
-
-            <div class="tl-v3-kpi-item">
-
-              <strong>Win Rate</strong>
-
-              <span>Tỷ lệ giao dịch có lợi suất ròng dương trong mẫu đang chọn.</span>
-
-            </div>
-
-            <div class="tl-v3-kpi-item">
-
-              <strong>Net Return</strong>
-
-              <span>Lợi suất ròng trung bình trên mỗi giao dịch, không phải lợi nhuận danh mục.</span>
-
-            </div>
-
-            <div class="tl-v3-kpi-item">
-
-              <strong>Average R</strong>
-
-              <span>Kết quả trung bình theo đơn vị rủi ro ban đầu. Cần phân biệt với lợi suất sau phí.</span>
-
-            </div>
-
-            <div class="tl-v3-kpi-item">
-
-              <strong>Profit Factor</strong>
-
-              <span>Tổng lãi chia tổng lỗ tuyệt đối. Trên 1 là tín hiệu tích cực trong mẫu, chưa chứng minh hiệu quả tương lai.</span>
-
-            </div>
-
-          </div>
-
-          <div class="tl-v3-kpi-foot">
-
-            Lưu ý: Trade Lab thống kê giao dịch độc lập. Các tín hiệu có thể chồng lấn;
-
-            kết quả không đại diện cho danh mục có vốn và sức mua thực tế.
-
-          </div>
-
-        </section>""",
-
-        unsafe_allow_html=True
-
-    )
+    
 
 
 
