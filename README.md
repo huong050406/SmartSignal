@@ -1,520 +1,337 @@
-﻿<div align="center">
+# SmartSignal
+### A Technical Analysis, Pattern Recognition and Research Platform for the Vietnamese Stock Market
 
-# SMARTSIGNAL
+SmartSignal is a research-oriented stock market analysis platform designed to organize historical market data, identify technical chart patterns, evaluate trading signals and study historical trade outcomes.
 
-### Intelligent Stock Pattern Recognition & Quantitative Analysis
+The project combines **Python, Streamlit, SQLite and SSI FastConnect API** in a modular workflow from market-data collection to technical analysis, signal scoring, historical simulation and data auditing.
 
-An integrated technical analysis and stock market research platform for Vietnam's equity market.
-
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B)
-![SQLite](https://img.shields.io/badge/Database-SQLite-003B57)
-![Market](https://img.shields.io/badge/Market-Vietnam-red)
-![Development](https://img.shields.io/badge/Status-Research%20%26%20Development-orange)
-
-**Pattern Recognition | Technical Analysis | Signal Scoring | Risk Evaluation**
-
-</div>
+> **Project status:** Academic and personal research project. The application is not an automated trading system and does not provide guaranteed investment returns.
 
 ---
 
 ## 1. Project Overview
 
-SmartSignal is a Python-based stock market analysis platform developed to identify, evaluate and visualize technical trading patterns in the Vietnamese stock market.
+Technical analysis often requires users to combine multiple indicators, inspect chart structures, recognize patterns and evaluate whether historical signals were meaningful.
 
-The project combines historical market data, technical indicators, candlestick analysis, chart pattern recognition, directional scoring and historical trade simulation into an integrated analytical workflow.
+SmartSignal aims to make this workflow more systematic by providing:
 
-Its central design principle is:
+- Historical OHLCV data collection and local storage.
+- Technical indicators, Pivot points and divergence analysis.
+- S7/S8 chart-pattern recognition.
+- A learning environment for studying historical pattern examples.
+- Stock screening and chart analysis.
+- Multi-factor signal evaluation.
+- Event-level historical trade simulation.
+- Data and pipeline consistency auditing.
 
-**Chart patterns are the primary analytical signals, while candlestick patterns and technical indicators provide supplementary evidence.**
+The system is designed with an emphasis on traceability, reproducibility and transparent research assumptions.
 
-SmartSignal is designed to support systematic market observation and quantitative research rather than rely exclusively on individual technical indicators.
+## 2. Core Features
 
-### Key objectives
-
-- Automate the detection of technical chart patterns.
-- Evaluate pattern formation and confirmation.
-- Analyze bullish and bearish market conditions.
-- Provide structured directional scoring.
-- Evaluate historical trading signals using consistent risk assumptions.
-- Present analytical information through an interactive dashboard.
-- Support reproducible research and technical audits.
-
-## 2. System Architecture
-
-SmartSignal follows a staged analytical architecture, from market data synchronization to research validation.
-
-| Stage | Module | Main functionality |
-|---|---|---|
-| D1 | Market Data | SSI data integration and OHLCV synchronization |
-| D2 | Technical Indicators | EMA, RSI, MACD, ATR, RVOL and related indicators |
-| D3 | Pattern Recognition | Detection of 32 S7/S8 technical patterns |
-| D4 | Pattern Academy | Historical pattern evaluation and educational reference |
-| D5 | Smart Radar | Pattern monitoring and status management |
-| D6 | Directional Scoring | Bullish/bearish scoring and decision classification |
-| D7 | Trade Lab | Historical event-level trade simulation |
-| D8 | Research Audit | Integration checks, consistency validation and audit reports |
-
-The pipeline is designed to preserve chronological information and separate historical analytical evidence from information that would not have been available at the original signal date.
-
-## 3. Pattern Recognition Engine
-
-Pattern recognition is the core analytical component of SmartSignal.
-
-The implementation in `scripts/patterns_day3.py` defines 32 pattern detectors, divided into two groups.
-
-### S8 – Chart Patterns
-
-Chart patterns are the primary focus of SmartSignal.
-
-The supported pattern families include:
-
-- Double Top and Double Bottom
-- Triple Top and Triple Bottom
-- Head and Shoulders
-- Inverse Head and Shoulders
-- Ascending Triangle
-- Descending Triangle
-- Symmetrical Triangle
-- Rectangle
-- Bull Flag and Bear Flag
-- Bull Pennant and Bear Pennant
-- Rising Wedge and Falling Wedge
-- Cup and Handle
-- Rounding Top and Rounding Bottom
-
-### S7 – Candlestick Patterns
-
-Candlestick patterns provide supplementary evidence for price action analysis.
-
-The supported patterns include:
-
-- Doji
-- Hammer
-- Inverted Hammer
-- Hanging Man
-- Shooting Star
-- Bullish Engulfing
-- Bearish Engulfing
-- Bullish Harami
-- Bearish Harami
-- Morning Star
-- Evening Star
-- Piercing Pattern
-- Dark Cloud Cover
-
-### Pattern Processing
-
-The pattern engine incorporates:
-
-- Historical OHLCV data.
-- Pivot and swing-point information.
-- Price structure and geometric conditions.
-- Pattern formation and confirmation dates.
-- Duplicate event filtering.
-- Historical pattern status tracking.
-
-Pattern detection is rule-based and remains subject to further validation against actual chart structures.
-
-## 4. Smart Radar & Interactive Dashboard
-
-The main application is implemented in:
-
-`scripts/smart_radar_app.py`
-
-The dashboard integrates four major analytical areas.
-
-### 4.1 Smart Radar
-
-Monitors detected technical patterns and their development status.
-
-Users can examine:
-
-- Stock symbols.
-- Pattern categories.
-- Pattern confirmation status.
-- Bullish and bearish directions.
-- Technical supporting evidence.
-- Directional scores.
-
-### 4.2 Chart Analyzer
-
-Provides detailed technical chart analysis through:
-
-- Historical candlestick charts.
-- EMA indicators.
-- RSI and MACD.
-- Pivot information.
-- Technical pattern visualization.
-- Supporting evidence and scoring explanations.
-
-### 4.3 Pattern Academy
-
-Provides historical pattern examples and educational information.
-
-The module supports pattern review, historical evaluation and visual interpretation.
-
-### 4.4 Trade Lab
-
-Provides historical event-level trading simulations and analytical performance statistics.
-
-The module is intended for research and evaluation, not automatic order execution.
-
-## 5. Directional Scoring – D6
-
-The D6 engine evaluates bullish and bearish technical conditions.
-
-Its implementation is located in:
-
-`scripts/scores_day6.py`
-
-The scoring framework considers several analytical components:
-
-- Pattern direction and characteristics.
-- EMA20 and EMA50.
-- RSI14.
-- MACD and MACD signal.
-- Relative volume (RVOL20).
-- Confirmed RSI and MACD divergence.
-- Supporting candlestick evidence.
-
-The system produces directional scores and decision classifications:
-
-- MUA – Bullish decision.
-- BAN – Bearish decision.
-- CHO – Wait for additional confirmation.
-
-The scoring framework uses rule-based conditions. A higher score does not guarantee a profitable trading outcome.
-
-## 6. Trade Lab & Risk Evaluation – D7
-
-The D7 engine is implemented in:
-
-`scripts/trade_lab_day7.py`
-
-It evaluates historical confirmed pattern events through rule-based trade simulations.
-
-### Simulation methodology
-
-| Parameter | Configuration |
+| Module | Main responsibilities |
 |---|---|
-| Entry | Open of the next trading session |
-| Stop Loss | 1.5 × ATR14 |
-| Take Profit | 2R |
-| Maximum Holding Period | 20 trading sessions |
-| Transaction Cost | 10 bps per side |
-| Same-bar Stop/Target | Stop-first assumption |
-| Incomplete Horizon | Excluded as censored |
+| D1 – Data | Collect and manage market data from SSI FastConnect |
+| D2 – Indicators | Calculate technical indicators, Pivot points and divergence events |
+| D3 – Patterns | Detect and track S7/S8 chart-pattern events |
+| D4 – Pattern Academy | Explore and study historical pattern examples |
+| D5 – Smart Radar | Screen stocks and inspect chart structures |
+| D6 – Confluence | Evaluate signals using multiple technical factors |
+| D7 – Trade Lab | Simulate historical trades and analyze outcomes |
+| D8 – Audit | Check data integrity and consistency across processing stages |
 
-### Exit conditions
+### Pattern Recognition
 
-The engine identifies several possible exit outcomes:
+The main recognition scope contains 32 patterns:
 
-- STOP
-- STOP_GAP
-- TARGET
-- TARGET_GAP
-- TIME_EXIT
-- CENSORED
+- 19 S8 patterns.
+- 13 S7 patterns.
 
-Gap exits are modeled at the opening price rather than assuming execution at the stop or target threshold.
+The educational library contains an additional 68-pattern catalog:
 
-### Performance evaluation
+| Category | Number |
+|---|---:|
+| Official S8 patterns | 19 |
+| Extended S8 research patterns | 24 |
+| Advanced patterns | 15 |
+| Harmonic patterns for learning | 10 |
+| **Total educational catalog** | **68** |
 
-The research module evaluates:
+The extended research, advanced and Harmonic categories should not be interpreted as 49 additional production-ready recognition algorithms.
 
-- Number of completed trades.
-- Net win rate.
-- Average net return.
-- Profit factor.
-- R-multiple distribution.
-- Holding period.
-- Exit reason distribution.
-- Historical performance by year and pattern.
+### Main User-facing Modules
 
-D7 uses event-level simulations. Overlapping trades are possible, and the output is not a portfolio equity curve.
+- **Smart Radar:** stock screening and signal observation.
+- **Chart Analyzer:** visual inspection of price structures and technical indicators.
+- **Pattern Academy:** pattern education and historical examples.
+- **S8 Expansion:** extended pattern research and exploration.
+- **D6 Confluence:** multi-factor signal evaluation.
+- **Trade Lab:** historical event-level strategy analysis.
 
-Downside signals are modeled as hypothetical short exposure. They should not be interpreted as proof that short selling is executable in the Vietnamese spot equity market.
+## 3. System Architecture
 
-## 7. Market Data Infrastructure
-
-SmartSignal uses SQLite as its local analytical database.
-
-The SSI integration is implemented through:
-
-- `scripts/ssi_daily_sync.py`
-- `src/ssi_client.py`
-- `src/download_ohlcv.py`
-
-The SSI synchronization module supports:
-
-- Authentication checks.
-- Data availability checks.
-- OHLCV retrieval.
-- Controlled historical data synchronization.
-- Database backup before applying updates.
-
-The system uses daily OHLCV data:
-
-- Open
-- High
-- Low
-- Close
-- Volume
-
-API credentials are configured through environment variables:
-
-- `SSI_API_KEY`
-- `SSI_API_SECRET`
-
-Credentials must never be committed to the public repository.
-
-## 8. Daily Pipeline – D1 to D8
-
-The orchestration module is:
-
-`scripts/daily_pipeline.py`
-
-It provides three operating modes.
-
-### Status – Read-only inspection
-
-```powershell
-python -m scripts.daily_pipeline --status
+```text
+                 SSI FastConnect API
+                          |
+                          v
+                  D1 - Data Collection
+                          |
+                          v
+                     SQLite DB
+                          |
+          +---------------+---------------+
+          |               |               |
+          v               v               v
+     D2 - Indicators  D3 - Patterns   Historical Data
+          |               |
+          +-------+-------+
+                  |
+                  v
+          D4 - Pattern Academy
+                  |
+                  v
+          D5 - Smart Radar
+                  |
+                  v
+          D6 - Signal Evaluation
+                  |
+                  v
+          D7 - Trade Lab
+                  |
+                  v
+          D8 - Data Audit
+                  |
+                  v
+          Streamlit Application
 ```
 
-### Apply – Synchronization and pipeline processing
+D1–D8 represent connected processing stages, not eight independent predictive models.
 
-```powershell
-python -m scripts.daily_pipeline --apply
-```
+For additional details, see:
 
-This mode can synchronize SSI market data and rebuild downstream analytical outputs when required.
+- [System Architecture](docs/ARCHITECTURE.md)
+- [Research Methodology](docs/METHODOLOGY.md)
+- [Windows Installation Guide](docs/SETUP_WINDOWS.md)
 
-### Rebuild – Recalculate from existing data
+## 4. Technology Stack
 
-```powershell
-python -m scripts.daily_pipeline --rebuild
-```
-
-This mode rebuilds analytical stages using existing SQLite market data without calling the SSI synchronization process.
-
-**Important:** Apply and rebuild are data-modifying operations. Always maintain a database backup and review the pipeline state before execution.
-
-## 9. Research & Quality Assurance
-
-SmartSignal includes dedicated audit modules for validating different components.
-
-| Audit module | Purpose |
+| Technology | Role |
 |---|---|
-| `audit_day2.py` | Technical indicator checks |
-| `audit_patterns_day3.py` | Pattern detection validation |
-| `audit_patterns_full32.py` | Full pattern coverage review |
-| `audit_academy_day4.py` | Pattern Academy validation |
-| `audit_day5.py` | Radar consistency |
-| `audit_day6.py` | Directional scoring validation |
-| `audit_day7.py` | Trade simulation validation |
-| `audit_day8.py` | Integrated system audit |
-| `audit_ssi_daily_sync.py` | SSI synchronization checks |
+| Python | Main programming language |
+| Streamlit | Interactive web application |
+| SQLite | Local relational database |
+| Pandas | Data manipulation |
+| NumPy | Numerical computation |
+| Plotly | Interactive financial charts |
+| Requests | HTTP communication |
+| WebSocket Client | WebSocket communication |
+| Pytest | Automated testing |
 
-### D8 Integration Audit
-
-Run the standard audit:
-
-```powershell
-python -m scripts.audit_day8
-```
-
-Run the extended audit:
-
-```powershell
-python -m scripts.audit_day8 --full
-```
-
-The audit generates:
-
-- `data/reports/day8_audit.json`
-- `data/reports/day8_audit.md`
-
-The audit is designed to check database integrity, analytical relationships and downstream consistency.
-
-A technical PASS does not establish that every detected pattern is correct or that the trading strategy is profitable.
-
-## 10. Technology Stack
-
-| Technology | Application |
-|---|---|
-| Python | Core application and analytical logic |
-| Pandas | Data processing |
-| NumPy | Numerical calculations |
-| SQLite | Local analytical database |
-| Streamlit | Interactive dashboard |
-| Plotly | Financial chart visualization |
-| Requests | API communication |
-| WebSocket Client | Market data integration support |
-| Pytest | Testing framework |
-| Git / GitHub | Source code management |
-
-## 11. Project Structure
+## 5. Repository Structure
 
 ```text
 SmartSignal/
-│
-├── app.py
-├── README.md
-├── README.txt
-├── requirements.txt
-├── .env.example
-├── .gitignore
-│
-├── data/                       # Local databases and reports
-│
-├── scripts/
-│   ├── daily_pipeline.py
-│   ├── ssi_daily_sync.py
-│   ├── indicators_day2.py
-│   ├── patterns_day3.py
-│   ├── academy_day4_fixed.py
-│   ├── radar_day5.py
-│   ├── scores_day6.py
-│   ├── trade_lab_day7.py
-│   ├── audit_day8.py
-│   ├── smart_radar_app.py
-│   ├── pattern_education.py
-│   ├── pattern_plot.py
-│   └── ...
-│
-├── src/
-│   ├── api/
-│   ├── charts/
-│   ├── finance/
-│   ├── services/
-│   ├── download_ohlcv.py
-│   └── ssi_client.py
-│
-├── pages/
-├── docs/
-├── tests/
-│
-└── phase25_preview/
-    ├── preview_entry.py
-    └── scripts/
-        └── Research and preview modules
+|
++-- app.py
++-- phase23.py
++-- phase24.py
++-- phase25.py
++-- requirements.txt
++-- .env.example
++-- .gitignore
++-- README.md
+|
++-- src/
+|   +-- api/
+|   +-- charts/
+|   +-- finance/
+|   +-- services/
+|   +-- download_ohlcv.py
+|   +-- ssi_client.py
+|
++-- scripts/
+|   +-- daily_pipeline.py
+|   +-- indicators_day2.py
+|   +-- patterns_day3.py
+|   +-- pattern_academy_app.py
+|   +-- radar_day5.py
+|   +-- scores_day6.py
+|   +-- trade_lab_day7.py
+|   +-- audit_day8.py
+|
++-- phase25_preview/
+|   +-- preview_entry.py
+|   +-- scripts/
+|   +-- data/
+|
++-- docs/
+|   +-- ARCHITECTURE.md
+|   +-- METHODOLOGY.md
+|   +-- SETUP_WINDOWS.md
+|
++-- tests/
 ```
 
-Local market databases and generated reports are excluded from source control.
+The `phase25_preview` directory contains the application version currently used for the project demonstration.
 
-## 12. Installation
+The database, credentials and local research outputs are maintained separately from the public source repository.
 
-### Requirements
+## 6. Installation and Quick Start
 
-- Python 3.10 or later.
+Requirements:
+
+- Windows 10 or later.
+- Python 3.11 or a compatible Python version supported by the dependencies.
 - Git.
-- Windows or a compatible Python environment.
-- SSI FastConnect credentials for SSI synchronization.
-- Prepared local SQLite database for data-dependent features.
+- SSI FastConnect API credentials for authenticated data operations.
 
-### Step 1 – Clone the repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/huong050406/SmartSignal.git
 cd SmartSignal
 ```
 
-### Step 2 – Create a virtual environment
+Create a virtual environment:
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-### Step 3 – Install dependencies
-
-```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### Step 4 – Configure environment variables
+Configure environment variables:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Configure the required SSI credentials in the local `.env` file.
+Add the required SSI credentials to `.env`. Never commit this file.
 
-### Step 5 – Prepare the local database
-
-The database is not distributed through GitHub because of its size and local data requirements.
-
-Prepare `data/smartsignal.db` using the project's data setup and synchronization procedures before running database-dependent modules.
-
-### Step 6 – Launch SmartSignal
+Start the current application entry point:
 
 ```powershell
-python -m streamlit run scripts/smart_radar_app.py --server.port 8504
+python -m streamlit run phase25_preview/preview_entry.py --server.port 8504
 ```
 
-Open the local URL displayed in the terminal.
+Open:
 
-## 13. Current Development Scope
+```text
+http://localhost:8504
+```
 
-SmartSignal is an ongoing software development and quantitative research project.
+For the complete installation and data setup procedure, see [SETUP_WINDOWS.md](docs/SETUP_WINDOWS.md).
 
-Current development areas include:
+## 7. Daily Processing Pipeline
 
-- Improving S7/S8 pattern detection.
-- Validating geometric pattern boundaries.
-- Improving directional scoring.
-- Reviewing historical signal quality.
-- Evaluating risk and exit configurations.
-- Strengthening walk-forward and out-of-sample research.
-- Improving SSI synchronization reliability.
-- Refining dashboard usability and analytical explanations.
+The pipeline coordinates the existing D1–D8 processing workflow.
 
-Experimental and preview components are maintained separately from the main application workflow.
+Run commands from the `phase25_preview` directory when using the preview database and scripts:
 
-## 14. Limitations
+```powershell
+cd phase25_preview
+```
 
-Several limitations must be considered when interpreting the system's results:
+Check pipeline status:
 
-1. Pattern recognition is rule-based and requires further visual and statistical validation.
-2. Historical SSI data may require additional verification regarding corporate-action adjustments.
-3. Directional scoring represents predefined analytical rules, not a predictive guarantee.
-4. Historical simulation uses simplified execution and transaction-cost assumptions.
-5. The Trade Lab does not simulate a fully capital-constrained portfolio.
-6. Liquidity, slippage, bid-ask spread, taxes and position correlation may affect real execution.
-7. Historical performance may vary substantially across market regimes.
+```powershell
+python -m scripts.daily_pipeline --status
+```
 
-## 15. Disclaimer
+Apply the daily processing workflow:
 
-SmartSignal is an independent software development and quantitative research project.
+```powershell
+python -m scripts.daily_pipeline --apply
+```
 
-It is intended for educational, analytical and decision-support purposes.
+Rebuild downstream analysis results when a rebuild is required:
 
-The project does not:
+```powershell
+python -m scripts.daily_pipeline --rebuild
+```
 
-- Guarantee investment returns.
-- Guarantee the accuracy of technical patterns.
-- Predict stock prices with certainty.
-- Execute actual brokerage orders.
-- Replace independent financial analysis or risk management.
+The status command is intended for inspection. Apply and rebuild commands may modify local database records. Review the relevant reports and ensure a database backup is available before execution.
 
-All historical backtest results are hypothetical and do not represent actual trading performance.
+## 8. Historical Research and Trade Lab
 
-Nothing in this repository constitutes personalized investment advice.
+Trade Lab evaluates historical confirmed pattern events using an event-level simulation framework.
+
+The documented D7 simulation assumptions include:
+
+| Parameter | Research assumption |
+|---|---|
+| Entry | Next trading session open |
+| Stop loss | 1.5 × ATR |
+| Risk/reward | 1:2 |
+| Target | 3.0 × ATR |
+| Maximum holding period | 20 trading sessions |
+| Transaction cost assumption | 10 bps per side |
+| Same-bar stop/target ambiguity | Stop-first |
+| Incomplete future horizon | Excluded or marked censored |
+
+These are historical research assumptions, not recommendations for actual trading.
+
+The simulation does not represent a fully funded portfolio. Trades may overlap, and hypothetical short positions do not represent ordinary spot-market execution in Vietnam.
+
+See [METHODOLOGY.md](docs/METHODOLOGY.md) for definitions, assumptions and limitations.
+
+## 9. Data and Security
+
+SmartSignal uses SSI FastConnect as its market-data source.
+
+The public repository does not require publishing:
+
+- SSI API keys or API secrets.
+- Personal access tokens.
+- Local `.env` files.
+- Private database files.
+- Large database backups.
+- Personal or account-specific information.
+
+Local SQLite databases and research outputs are intentionally separated from the public source code.
+
+A new installation must configure its own credentials and prepare its local database before data-dependent modules can operate.
+
+## 10. Testing and Quality Assurance
+
+The project includes:
+
+- Python source files and modular processing scripts.
+- Audit utilities for data consistency.
+- D8 validation reports.
+- Test files under `tests/`.
+- Historical simulation outputs generated locally.
+
+A successful syntax check does not prove that all analytical algorithms are correct. Database-dependent tests and application-level checks must be evaluated separately.
+
+Historical audit results should always be reported with their corresponding data date and software version.
+
+## 11. Limitations
+
+- Technical patterns are observations of historical price structures, not guarantees of future price movements.
+- Pattern recognition can produce false positives and false negatives.
+- Market-data quality, corporate actions and price adjustments can affect historical analysis.
+- Event-level trade results do not account for portfolio capital constraints or overlapping position management.
+- Hypothetical short-side results are not equivalent to executable Vietnamese spot-market trades.
+- Transaction-cost assumptions may differ from actual brokerage charges, taxes and slippage.
+- Historical backtests do not guarantee future performance.
+
+## 12. Disclaimer
+
+SmartSignal is an academic and personal research project.
+
+It is intended for educational purposes, technical analysis exploration and historical strategy evaluation. It does not provide personalized investment advice, execute live orders or guarantee investment performance.
+
+Users should independently verify market data, methodology and trading risks before making any financial decision.
+
+## 13. Author and Repository
+
+**Project:** SmartSignal  
+**Data provider:** SSI FastConnect  
+**Application:** Python / Streamlit  
+**Database:** SQLite  
+**Repository:** [github.com/huong050406/SmartSignal](https://github.com/huong050406/SmartSignal)
 
 ---
 
-## Repository
-
-**GitHub:** https://github.com/huong050406/SmartSignal
-
-<div align="center">
-
-**SMARTSIGNAL**
-
-*Pattern Recognition. Quantitative Research. Risk-Aware Analysis.*
-
-Developed with Python for the Vietnamese equity market.
-
-</div>
+*SmartSignal – From market data to structured technical analysis and historical research.*
