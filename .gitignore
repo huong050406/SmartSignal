@@ -79,3 +79,5 @@ Thumbs.db
 *backup*.py
 *backup*
 *.bak*
+
+*before_bom_fix*
